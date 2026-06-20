@@ -1,0 +1,7 @@
+class StorageKeys {
+  const StorageKeys._();
+
+  static const String authToken = 'auth_token';
+  static const String userRole = 'user_role';
+}
+
