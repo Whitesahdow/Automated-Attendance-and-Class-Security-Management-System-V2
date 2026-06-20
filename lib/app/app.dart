@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:stacked_services/stacked_services.dart';
 
-import 'app_locator.dart';
 import 'app_router.dart';
 import 'app_routes.dart';
 
@@ -12,7 +12,8 @@ class AacsmsApp extends StatelessWidget {
     return MaterialApp(
       title: 'AACSMS',
       debugShowCheckedModeBanner: false,
-      navigatorKey: locator<NavigationService>().navigatorKey,
+      navigatorKey: StackedService.navigatorKey,
+      navigatorObservers: [StackedService.routeObserver],
       onGenerateRoute: generateRoute,
       initialRoute: AppRoutes.startup,
       theme: ThemeData(
@@ -24,4 +25,3 @@ class AacsmsApp extends StatelessWidget {
     );
   }
 }
-
